@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>edit products</title>
+</head>
+<body>
+    <td><img src="/static/cover/{{ product.id }}.jpg" style="width: 100px;"></td>
+    <form action="#" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+        <label>cover:</label><input type="file" name="cover"><br>
+        <input type="text" name="name" placeholder="نام محصول" value="{{ product.name }}"><br>
+        <textarea name="description"  placeholder="توضیحات">{{ product.description }}</textarea><br>
+        <input type="number" name="price" placeholder="قیمت محصول" value="{{ product.price }}"><br>
+        <label >فعال:</label><input value="1" type="checkbox" name="active" {{ "checked" if product.active ==1 }}><br>
+        <input type="submit">
+    </form>
+</body>
+</html>

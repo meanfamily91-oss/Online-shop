@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+         <title>فروشگاه اینترنتی احمدرضا مقدم</title>
+
+
+
+    </head>
+    <body>
+        {% for p in products %}
+            <a href="{{ url_for("general.product" , id=p.id , name=p.name)}}">{{ p.name }}</a>
+            <img src="/static/cover/{{ p.id }}.jpg" style="width: 100px;">
+            
+        {% endfor %}
+    </body>
+</html>

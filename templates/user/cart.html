@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+         <title>سبد خرید کاربر</title>
+
+
+
+    </head>
+    <body>
+        {% if cart != None  and cart.cart_items|list|length > 0 %}
+                {% for cart_item in cart.cart_items %}
+                    {{ cart_item.product.name }} <br> {{ cart_item.quantity }} <br> {{ cart_item.product.price }}
+                    <form action="/remove-from-cart" method="GET">
+                      <input type="hidden" name="id" value="{{ cart_item.id }}">
+                      <input type="submit" value="حذف کالا از سبد خرید">
+                    </form>
+                {% endfor %}
+            <b>قیمت کل:{{ cart.total_price() }} تومان</b>
+
+            <a href="/payment">پرداخت</a>
+            {% else %}
+            سبد خرید خالی است
+        {% endif %}
+
+
+
+    </body>
+</html>

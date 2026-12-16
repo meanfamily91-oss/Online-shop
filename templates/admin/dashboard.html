@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>admin dashboard</title>
+</head>
+<body>
+    <a  href="/admin/dashboard/products">صفحه مدیریت محصولات</a>
+
+    <div>
+        {% for cart in carts %}
+            {{ cart.user.phone }} {{ cart.get_status_persian() }} <a href="{{ url_for("admin.order" , id=cart.id) }}">اطلاعات بیشتر</a><br>
+        {% endfor %}
+    </div>
+</body>
+</html>

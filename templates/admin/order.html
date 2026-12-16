@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>admin dashboard | order</title>
+</head>
+<body>
+    <form action="#" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <select name="status">
+            <option {% if cart.status == "pending"%} selected {% endif %} value="pending">(در انتظار پرداخت (سبد خرید</option>
+            <option {% if cart.status == "paid"%} selected {% endif %} value="paid">پرداخت شده</option>
+            <option {% if cart.status == "sent"%} selected {% endif %} value="sent">ارسال شده</option>
+            <option {% if cart.status == "rejected"%} selected {% endif %} value="rejected">رد شده</option>
+        </select>
+        <input type="submit" value="تغییر">
+    </form>
+    {{ cart.status }}
+    <div>
+        {% for item in cart.cart_items %}
+            {{ item.product.name }}<br>
+        {% endfor %}
+    </div>
+</body>
+</html>

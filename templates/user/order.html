@@ -1,0 +1,31 @@
+{% extends "base.html"%}
+
+{% block header %}
+     <title>سفارش شماره {{ cart.id }}</title>
+{% endblock %}
+{% block body %}
+    <body>
+        <table>
+            <tr>
+                 <th>نام</th>
+                 <th>تعداد</th>
+                 <th>قیمت</th>
+                 <th>وضعیت</th>
+            </tr>
+
+            
+              {% for item in cart.cart_items %}
+                <tr>
+                  <td>
+                      {{ item.product.name }}
+                  </td>
+                  <td>{{ item.quantity }}</td>
+                  <td>{{ item.price }}</td>
+                  <td>{{ cart.get_status_persian() }} </td>
+                </tr>
+              {% endfor %}
+
+        </table>   
+    </body>
+{% endblock %}
+</html>
